@@ -85,6 +85,7 @@ export type ShowPersonResource = PersonPage & {
 	siblingsMother: PersonWithParentIds[];
 	marriages: Marriage[];
 	children: PersonWithParentIds[];
+	grandchildren: Person[];
 	siblingsBefore: number;
 	otherParents: Person[];
 	age: {
