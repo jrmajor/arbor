@@ -10,6 +10,7 @@ use App\Models\Person;
 use App\Services\Pytlewski\Pytlewski;
 use App\Services\Sources\Source;
 use App\Services\Wielcy\Wielcy;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -73,6 +74,7 @@ final class ShowPersonResource extends JsonResource
             'children' => $this->resource->children->map(
                 fn (Person $child) => new PersonResource($child)->withParentIds(),
             ),
+            'grandchildren' => PersonResource::collection($this->grandchildren()),
             'siblingsBefore' => $this->siblingsBefore(),
             'otherParents' => PersonResource::collection($this->otherParents()),
             'age' => [
@@ -118,6 +120,23 @@ final class ShowPersonResource extends JsonResource
         return $ids->isEmpty()
             ? new EloquentCollection()
             : Person::query()->whereIn('id', $ids)->get();
+    }
+
+    /**
+     * @return EloquentCollection<int, Person>
+     */
+    private function grandchildren(): EloquentCollection
+    {
+        $ids = $this->resource->children->pluck('id');
+
+        return $ids->isEmpty()
+            ? new EloquentCollection()
+            : Person::query()
+                ->where(fn (Builder $query) => $query
+                    ->whereIn('father_id', $ids)
+                    ->orWhereIn('mother_id', $ids))
+                ->orderBy('birth_date_from')
+                ->get();
     }
 
     /**

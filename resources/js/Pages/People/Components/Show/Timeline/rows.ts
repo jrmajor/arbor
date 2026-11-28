@@ -88,8 +88,11 @@ export function buildTimeline(person: ShowPersonResource, now: Date): Timeline {
 		};
 	}
 
+	// people can appear more than once, e.g. a partner married twice
+	// or a grandparent shared by related parents
 	function rows(group: string, people: Person[]) {
 		return people
+			.filter((p, i) => people.findIndex((other) => other.id === p.id) === i)
 			.filter((p) => p.visible)
 			.map((p) => row(group, p))
 			.filter((r) => r !== null);
@@ -104,11 +107,18 @@ export function buildTimeline(person: ShowPersonResource, now: Date): Timeline {
 		...self ? [self] : [],
 	].sort((a, b) => (a.birth?.[0] ?? 0) - (b.birth?.[0] ?? 0));
 
+	const parents = [person.father, person.mother].filter((p) => p !== null);
+
 	const groups: Group[] = [
+		{
+			key: 'grandparents',
+			label: 'people.grandparents',
+			rows: rows('grandparents', parents.flatMap((p) => [p.father, p.mother]).filter((p) => p !== null)),
+		},
 		{
 			key: 'parents',
 			label: 'people.parents',
-			rows: rows('parents', [person.father, person.mother].filter((p) => p !== null)),
+			rows: rows('parents', parents),
 		},
 		{
 			key: 'siblings',
@@ -119,15 +129,17 @@ export function buildTimeline(person: ShowPersonResource, now: Date): Timeline {
 			key: 'marriages',
 			label: 'people.marriages',
 			// a partner married more than once gets one row, with markers for every marriage
-			rows: rows('marriages', person.marriages
-				.filter((m) => m.visible)
-				.map((m) => m.partner)
-				.filter((partner, i, partners) => partners.findIndex((p) => p.id === partner.id) === i)),
+			rows: rows('marriages', person.marriages.filter((m) => m.visible).map((m) => m.partner)),
 		},
 		{
 			key: 'children',
 			label: 'people.children',
 			rows: rows('children', person.children),
+		},
+		{
+			key: 'grandchildren',
+			label: 'people.grandchildren',
+			rows: rows('grandchildren', person.grandchildren),
 		},
 	].filter((group) => group.rows.length);
 

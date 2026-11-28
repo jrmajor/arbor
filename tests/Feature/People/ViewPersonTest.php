@@ -227,6 +227,27 @@ final class ViewPersonTest extends TestCase
                 ->etc());
     }
 
+    #[TestDox('it shows grandchildren in birth order')]
+    public function testGrandchildren(): void
+    {
+        $person = Person::factory()->male()->create(['visibility' => true]);
+        $son = Person::factory()->male()->create(['father_id' => $person->id]);
+        $daughter = Person::factory()->female()->create(['father_id' => $person->id]);
+
+        $younger = Person::factory()->create(['father_id' => $son->id, 'birth_date_from' => '1950-01-01']);
+        $older = Person::factory()->create(['mother_id' => $daughter->id, 'birth_date_from' => '1940-01-01']);
+        Person::factory()->create();
+
+        $this->withPermissions(1)
+            ->get("people/{$person->id}")
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('person.grandchildren', 2)
+                ->where('person.grandchildren.0.id', $older->id)
+                ->where('person.grandchildren.1.id', $younger->id)
+                ->etc());
+    }
+
     #[TestDox('it shows year ranges of visible people and marriages')]
     public function testYearRanges(): void
     {
