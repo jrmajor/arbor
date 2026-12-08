@@ -11,7 +11,7 @@
 	},
 	"dependencies": {
 		"@fluent/bundle": "^0.19.1",
-		"@github/hotkey": "^3.1",
+		"@github/hotkey": "^4.0",
 		"@inertiajs/core": "^3.11",
 		"@inertiajs/svelte": "^3.11",
 		"@tailwindcss/forms": "^0.5.11",

@@ -171,8 +171,8 @@ importers:
         specifier: ^0.19.1
         version: 0.19.1
       '@github/hotkey':
-        specifier: ^3.1
-        version: 3.1.4
+        specifier: ^4.0
+        version: 4.0.1
       '@inertiajs/core':
         specifier: ^3.11
         version: 3.11.0
@@ -310,8 +310,8 @@ packages:
     resolution: {integrity: sha512-5D2qVpZrgpjtqU4eNOcWGp1gnUCgjfM+vKGE2y03kKN6z5EBhtx0qdRFbg8QuNNj8wXNoX93KJoYb+NqoxswmQ==}
     engines: {node: '>=14.0.0', npm: '>=7.0.0'}
 
-  '@github/hotkey@3.1.4':
-    resolution: {integrity: sha512-pFGIqElJ/ISKhBGG3l9uVaq3XlVRrROkbWDVFmR4799mvCp2UPfFo2YBFdZVvYubLuV9Lk9JuTEkEBL3ISh6GA==}
+  '@github/hotkey@4.0.1':
+    resolution: {integrity: sha512-GP2TfbV/g5l73/34d1f0jeWuucFwuGVr5c6d9DVkBlfwYESAR5JDMVE2yFny7bFyft9cIHpSE62TpyiTzAT7bg==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -1746,7 +1746,7 @@ snapshots:
 
   '@fluent/syntax@0.19.0': {}
 
-  '@github/hotkey@3.1.4': {}
+  '@github/hotkey@4.0.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
