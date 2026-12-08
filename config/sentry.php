@@ -7,7 +7,7 @@ try {
     $gitHash = Shell\execute(
         'git',
         ['rev-parse', '--short=7', 'HEAD'],
-        base_path(),
+        dirname(__DIR__),
     );
 } catch (Shell\Exception\ExceptionInterface|CancelledException) {
     $gitHash = '';

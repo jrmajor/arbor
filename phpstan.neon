@@ -6,8 +6,6 @@ parameters:
 		- database
 		- routes
 		- tests
-	stubFiles:
-		- phpstan.stub
 	checkModelProperties: true
 	ignoreErrors:
 		- '#^Method .* has parameter .* with generic class Illuminate\\Database\\Eloquent\\Relations\\Relation but does not specify its types: .*$#'
