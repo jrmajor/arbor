@@ -34,7 +34,6 @@ class PersonObserver
 
     protected function clearLettersCache(): void
     {
-        Cache::forget('letters.family');
-        Cache::forget('letters.last');
+        Cache::deleteMultiple(['letters.family', 'letters.last']);
     }
 }

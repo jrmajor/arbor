@@ -39,6 +39,23 @@ final class StaticMethodsTest extends TestCase
         );
     }
 
+    #[TestDox('cached letters are cleared when a person changes')]
+    public function testLettersCacheIsCleared(): void
+    {
+        $person = Person::factory()->create(['family_name' => 'Major', 'last_name' => 'Hoffman']);
+
+        Person::letters('family');
+        Person::letters('last');
+
+        $this->assertTrue(Cache::has('letters.family'));
+        $this->assertTrue(Cache::has('letters.last'));
+
+        $person->update(['family_name' => 'Mazowiecki']);
+
+        $this->assertFalse(Cache::has('letters.family'));
+        $this->assertFalse(Cache::has('letters.last'));
+    }
+
     #[TestDox('cached letters survive a round trip through a serializing store')]
     public function testLettersCacheRoundTrip(): void
     {
