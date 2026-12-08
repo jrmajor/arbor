@@ -1,13 +1,12 @@
 parameters:
 	level: 6
+	projectType: closed
 	paths:
 		- app
 		- config
 		- database
 		- routes
 		- tests
-	stubFiles:
-		- phpstan.stub
 	checkModelProperties: true
 	ignoreErrors:
 		- '#^Method .* has parameter .* with generic class Illuminate\\Database\\Eloquent\\Relations\\Relation but does not specify its types: .*$#'
@@ -25,3 +24,4 @@ includes:
 	- vendor/php-standard-library/phpstan-extension/extension.neon
 	- vendor/phpstan/phpstan-mockery/extension.neon
 	- vendor/phpstan/phpstan-phpunit/extension.neon
+	- vendor/phpstan/phpstan-phpunit/rules.neon
